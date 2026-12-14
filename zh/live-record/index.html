@@ -172,7 +172,7 @@ cg.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b
  cg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',state.show[x.getAttribute('data-v')])});draw()});
 
 // ---------- canvas helpers
-function setup(cv){var w=cv.clientWidth||cv.parentNode.clientWidth,h=+cv.getAttribute('height'),r=window.devicePixelRatio||1;cv.width=Math.round(w*r);cv.height=Math.round(h*r);var g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return {g:g,w:w,h:h}}
+function setup(cv){if(!cv._h0)cv._h0=+cv.getAttribute('height')||cv.clientHeight||200;var w=cv.clientWidth||cv.parentNode.clientWidth,h=cv._h0,r=window.devicePixelRatio||1;cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.height=h+'px';var g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return {g:g,w:w,h:h}}
 var PAD={l:52,r:10,t:10,b:22};
 function seriesList(){var out=[];if(state.show['組合'])out.push({k:'組合',v:EQ,base:EQ[state.a]});CO.forEach(function(c){if(state.show[c]&&D.coins[c])out.push({k:c,v:D.coins[c],base:D.coins[c][state.a]})});
  // when only coins (no 組合) are shown, rebase each to 100 at the range start; 組合 always uses its own value relative to full start
