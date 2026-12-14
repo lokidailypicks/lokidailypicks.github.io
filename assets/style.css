@@ -160,3 +160,15 @@ button.oc-cell:hover{border-color:#a0fa0099;transform:translateY(-1px)}
 .lr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 ul.lrl{margin:6px 0 10px;padding-left:20px}ul.lrl li{margin:5px 0}
 .o-kpis{margin:12px 0}
+/* trading section shell + top-level tab bar (shared logo mark, same colours) */
+.tabbar{background:#121722;box-shadow:inset 0 -1px 0 var(--bd)}
+.tabbar .wrap{display:flex;align-items:center;gap:12px;padding-top:6px;padding-bottom:6px}
+.parentbrand{color:var(--mu);font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.brand .cat{color:var(--mu);font-size:13px;font-weight:500;padding-left:10px;margin-left:2px;border-left:1px solid var(--bd);white-space:nowrap}
+@media(max-width:760px){.brand .cat{font-size:12px;padding-left:8px}}
+nav.toptabs{display:inline-flex;gap:4px;align-items:center;background:#0e121b;border:1px solid var(--bd);border-radius:999px;padding:3px}
+nav.toptabs a{padding:6px 16px;border-radius:999px;color:var(--soft);font-size:14px;font-weight:600;white-space:nowrap}
+nav.toptabs a:hover{color:var(--tx);text-decoration:none}
+nav.toptabs a.on{background:var(--lime);color:#0e121b}
+.lrt td.mu:empty{padding:0}
+@media(max-width:760px){nav.toptabs{display:flex;width:100%}nav.toptabs a{flex:1;text-align:center;padding:7px 8px;font-size:13.5px}}
