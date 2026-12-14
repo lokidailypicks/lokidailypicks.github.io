@@ -149,3 +149,14 @@ button.oc-cell:hover{border-color:#a0fa0099;transform:translateY(-1px)}
 .demo-cal{grid-template-columns:repeat(7,minmax(0,1fr))}
 .cta .botline{margin:10px 0 6px;color:#dfe5f0}
 @media(max-width:760px){.sticky .btn{margin:0 3px;padding:9px 12px;font-size:13px}}
+
+.lr-fixture{background:#3a2a10;border:1px solid #6a4f14;color:#ffcf7a;border-radius:12px;padding:10px 14px;margin:14px 0;font-weight:700}
+.lr-tag{display:inline-block;background:#2a2108;border:1px solid #6a4f14;color:#ffcf7a;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:6px}
+.lr-bt{border-color:#4a3a12}
+.lrt th,.lrt td{white-space:nowrap}.lrt td.mu{white-space:normal;color:var(--mu);font-size:12.5px}
+.lrchart{width:100%;height:auto;display:block}
+.lrchart text{fill:#97a1b5;font-size:11px}@media(max-width:760px){.lrchart text{font-size:22px}}.lrchart .gl{stroke:#262d3d;stroke-width:1}
+.lrchart .ln{fill:none;stroke:#a0fa00;stroke-width:1.8;stroke-linejoin:round}.lrchart .ln.dnl{stroke:#ff7084}.lrchart .ar{fill:rgba(255,112,132,.18)}
+.lr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+ul.lrl{margin:6px 0 10px;padding-left:20px}ul.lrl li{margin:5px 0}
+.o-kpis{margin:12px 0}
