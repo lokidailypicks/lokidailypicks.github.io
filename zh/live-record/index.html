@@ -41,7 +41,7 @@
 <div class="card"><p>目前還沒有完成的實盤交易。策略只在方向剛翻轉時進場，沒有訊號就空手等，這是策略設計，不是漏更新。</p></div>
 <h2>回測（歷史模擬，不是真實交易）</h2>
 <div class="card lr-bt"><p><span class="lr-tag">回測</span> 下面全部是用過去價格事後模擬的結果，不是實際賺到的錢。期間 2020-10-01 到 2026-12-13，約 6.2 年。只計入每邊 0.10% 的交易成本與歷史資金費；實際成交價差、停機、交易所風險都不在回測裡。</p></div>
-<div class="o-kpis"><div class="o-kpi"><small>回測累積（起點 = 100）</small><b class="">10,298</b><span>約 103 倍</span></div><div class="o-kpi"><small>回測年化</small><b class="up">+111%</b><span>複利平均，非每年固定</span></div><div class="o-kpi"><small>回測最大回撤</small><b class="dn">−50.5%</b><span>盤中最深約 −53.0%</span></div><div class="o-kpi"><small>最長一段沒創新高</small><b class="">2.5 年</b><span>約 915 天</span></div></div>
+<div class="o-kpis" id="lr-bt-kpis"><div class="o-kpi"><small>回測累積（起點 = 100）</small><b class="">10,298</b><span>約 103 倍</span></div><div class="o-kpi"><small>回測年化</small><b class="up">+111%</b><span>複利平均，非每年固定</span></div><div class="o-kpi"><small>回測最大回撤</small><b class="dn">−50.5%</b><span>盤中最深約 −53.0%</span></div><div class="o-kpi"><small>最長一段沒創新高</small><b class="">2.5 年</b><span>約 915 天</span></div></div>
 <style>
 .btx{margin:14px 0}
 .btx .card{margin:12px 0}
@@ -173,14 +173,15 @@ function setRange(v){state.range=v;
  else{var Y=+v;state.a=-1;for(var i=0;i<N;i++){var yy=yr(T(i));if(yy===Y&&state.a<0)state.a=i;if(yy===Y)state.b=i}if(state.a<0){state.a=0;state.b=N-1}}
  rg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===String(v))});
  document.querySelectorAll('#btx-years button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-y')===String(v))});
- state.hover=null;draw()}
+ state.hover=null;draw();updCards()}
 rg.addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)setRange(b.getAttribute('data-v'))});
 gid('btx-scale').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;state.log=b.getAttribute('data-s')==='log';this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});draw()});
 var cg=gid('btx-coins');
 ['組合'].concat(CO).forEach(function(c){var b=mkbtn(c,c);b.className='coin'+(state.show[c]?' on':'');b.style.setProperty('--cc',CC[c]||'#7aa2ff');cg.appendChild(b)});
 cg.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var c=b.getAttribute('data-v');state.show[c]=!state.show[c];
  if(!['組合'].concat(CO).some(function(k){return state.show[k]}))state.show[c]=true;
- cg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',state.show[x.getAttribute('data-v')])});draw()});
+ cg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',state.show[x.getAttribute('data-v')])});
+ if(state.show[c])focus=c;draw();updCards()});
 
 // ---------- canvas helpers
 function setup(cv){if(!cv._h0)cv._h0=+cv.getAttribute('height')||cv.clientHeight||200;var w=cv.clientWidth||cv.parentNode.clientWidth,h=cv._h0,r=window.devicePixelRatio||1;cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.height=h+'px';var g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return {g:g,w:w,h:h}}
@@ -314,7 +315,49 @@ function histTip(ev){if(!HB)return;var cv=gid('btx-hist'),r=cv.getBoundingClient
  var txt=(b.lo<=-0.2&&b.hi===-0.2?'小於 '+f(b.hi):(b.hi===Infinity?'大於 '+f(b.lo):f(b.lo)+' 到 '+f(b.hi)))+'：'+b.c+' 筆';
  var t=gid('btx-tip3');t.textContent=txt;t.style.display='block';t.style.left=Math.max(2,Math.min(x+10,r.width-t.offsetWidth-4))+'px';t.style.top='4px'}
 
-draw();drawHist();renderList();
+// ---------- the four backtest headline cards follow the selected period and coin (computed from the same series the chart draws)
+var KPI=gid('lr-bt-kpis'),kpiOrig=KPI?KPI.innerHTML:null,scopeEl=null,focus='組合',PFK='組合';
+var EN=document.documentElement.lang==='en';
+var TX=EN?{scope:'Numbers above: ',all:'All',y1:'Last 1 year',pf:'Portfolio',cum:'Backtest growth (start = 100)',about:'about ',x:'x',
+ ann:'Backtest annualized',annSub:'compound average, not a fixed yearly return',per:'Period return (not annualized)',perSub:'this period is under a year, so it is not annualized',
+ mdd:'Backtest max drawdown',uw:'Longest time without a new high',yr:' years',days:' days',dash:'\u2014'}
+ :{scope:'上方數字：',all:'全部',y1:'近 1 年',pf:'組合',cum:'回測累積（起點 = 100）',about:'約 ',x:' 倍',
+ ann:'回測年化',annSub:'複利平均，非每年固定',per:'期間報酬（未年化）',perSub:'這段期間不到一年，不換算成年化',
+ mdd:'回測最大回撤',uw:'最長一段沒創新高',yr:' 年',days:' 天',dash:'\u2014'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function card(label,val,sub,cls){return '<div class="o-kpi"><small>'+esc(label)+'</small><b class="'+(cls||'')+'">'+val+'</b><span>'+esc(sub||'')+'</span></div>'}
+function shownKeys(){return [PFK].concat(CO).filter(function(k){return state.show[k]})}
+function periodName(){return state.range==='all'?TX.all:(state.range==='1y'?TX.y1:String(state.range))}
+function scopeText(){var f=(focus===PFK?TX.pf:focus);return TX.scope+periodName()+'\u30fb'+f+'\uff08'+dt(T(state.a))+' \u2192 '+dt(T(state.b))+'\uff09'}
+function kpiStats(v,a,b){
+ var base=v[a];if(base===null||base===undefined||!(base>0))return null;
+ var pk=base,pkT=T(a),mdd=0,longest=0,last=null;
+ for(var i=a;i<=b;i++){var x=v[i];if(x===null||x===undefined)continue;last=x;
+  if(x>=pk){longest=Math.max(longest,(T(i)-pkT)/DAY);pk=x;pkT=T(i)}
+  mdd=Math.min(mdd,x/pk-1)}
+ if(last===null)return null;
+ longest=Math.max(longest,(T(b)-pkT)/DAY);
+ return {mult:last/base,days:(T(b)-T(a))/DAY,mdd:mdd,uw:longest}}
+function updCards(){
+ if(!KPI)return;
+ if(!scopeEl){scopeEl=document.createElement('p');scopeEl.className='note';scopeEl.id='lr-bt-kpis-scope';KPI.parentNode.insertBefore(scopeEl,KPI)}
+ var sh=shownKeys();if(sh.indexOf(focus)<0)focus=sh.indexOf(PFK)>=0?PFK:(sh[0]||PFK);
+ scopeEl.textContent=scopeText();
+ if(state.range==='all'&&focus===PFK){KPI.innerHTML=kpiOrig;return}
+ var v=focus===PFK?EQ:D.coins[focus],s=v?kpiStats(v,state.a,state.b):null;
+ if(!s){KPI.innerHTML=card(TX.cum,TX.dash,'')+card(TX.ann,TX.dash,'')+card(TX.mdd,TX.dash,'')+card(TX.uw,TX.dash,'');return}
+ var nav=100*s.mult,ret=s.mult-1;
+ var navTxt=nav.toLocaleString('en-US',{maximumFractionDigits:nav>=1000?0:(nav>=100?1:2)});
+ var multTxt=s.mult>=10?s.mult.toLocaleString('en-US',{maximumFractionDigits:0}):s.mult.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ var h=card(TX.cum,navTxt,TX.about+multTxt+TX.x);
+ if(s.days>=360){var yrs=s.days/365.25,cg=Math.pow(s.mult,1/yrs)-1;h+=card(TX.ann,pct(cg,0),TX.annSub,cg>0?'up':(cg<0?'dn':''))}
+ else h+=card(TX.per,pct(ret,1),TX.perSub,ret>0?'up':(ret<0?'dn':''));
+ h+=card(TX.mdd,pct(s.mdd,1,false),'','dn');
+ if(s.uw>=365.25)h+=card(TX.uw,(s.uw/365.25).toFixed(1)+TX.yr,TX.about+Math.round(s.uw)+TX.days);
+ else h+=card(TX.uw,Math.round(s.uw)+TX.days,'');
+ KPI.innerHTML=h}
+
+draw();drawHist();renderList();updCards();
 var hideStatic=function(){document.querySelectorAll('.btx-static').forEach(function(x){x.style.display='none'})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hideStatic);else hideStatic();
 })();
 </script>
