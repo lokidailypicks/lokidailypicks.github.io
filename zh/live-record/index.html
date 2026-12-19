@@ -29,7 +29,7 @@
 <div class="tabbar"><div class="wrap"><nav class="toptabs" aria-label="sections"><a href="/zh/">⚽ Daily Picks</a><a href="/zh/live-record/" class="on" aria-current="page">📈 Trading</a></nav></div></div>
 <main class="wrap">
 <div class="o-hd"><h1>實盤戰績公開</h1><span class="o-pill">訊號延遲 6 小時公開</span></div>
-<p class="sub">Loki Trend Core：Hyperliquid 永續合約、1 倍、不加槓桿。這裡只放百分比，不顯示本金與金額；方向和交易紀錄都延遲 6 小時以上才公開。 · 資料截至 2026-12-19 06:00（卡加利時間）</p>
+<p class="sub">Loki Trend Core：Hyperliquid 永續合約，目前實盤目標倍數 1.2x（2026-12-19 起由 1.0x 升級）。這裡只放百分比，不顯示本金與金額；方向和交易紀錄都延遲 6 小時以上才公開。 · 資料截至 2026-12-19 06:00（卡加利時間）</p>
 <div class="card soft"><b>先講清楚：</b>公開紀錄從 2026-12-13 起算（網站開始記錄的日子，淨值以這天 = 100），這之前沒有保存逐 6 小時的淨值。到現在5 天，已完成 0 筆交易。時間還非常短，這段期間的數字說明不了什麼，請不要拿來推測未來。下方「實盤」和「回測」是兩個不同的東西，分開看。</div>
 <h2>實盤（真實交易）</h2>
 <div class="o-kpis"><div class="o-kpi"><small>公開紀錄天數</small><b class="">5 天</b><span>從起算日算起</span></div><div class="o-kpi"><small>已完成交易</small><b class="">0 筆</b><span>目前持倉 0 筆</span></div><div class="o-kpi"><small>實盤累積報酬</small><b class="">0.0%</b><span>時間加權，排除入金出金</span></div><div class="o-kpi"><small>實盤最大回撤</small><b class="">0.0%</b><span>從淨值高點算起</span></div></div>
@@ -39,8 +39,8 @@
 <p class="note">「策略方向」是策略依收盤價判斷的趨勢狀態；「實盤持倉」是帳戶裡真的有的倉位。策略只在方向剛翻轉時進場，所以兩者可能不同。這張表是 6 小時前的狀態，不是現在。</p>
 <h2>實盤交易紀錄（延遲公開）</h2>
 <div class="card"><p>目前還沒有完成的實盤交易。策略只在方向剛翻轉時進場，沒有訊號就空手等，這是策略設計，不是漏更新。</p></div>
-<h2>回測（歷史模擬，不是真實交易）</h2>
-<div class="card lr-bt"><p><span class="lr-tag">回測</span> 下面全部是用過去價格事後模擬的結果，不是實際賺到的錢。期間 2020-10-01 到 2026-12-19，約 6.2 年。只計入每邊 0.10% 的交易成本與歷史資金費；實際成交價差、停機、交易所風險都不在回測裡。</p></div>
+<h2>回測（1.0x 基準歷史模擬，不是真實交易）</h2>
+<div class="card lr-bt"><p><span class="lr-tag">回測</span> 下面全部是用過去價格事後模擬的結果，不是實際賺到的錢。期間 2020-10-01 到 2026-12-19，約 6.2 年。只計入每邊 0.10% 的交易成本與歷史資金費；實際成交價差、停機、交易所風險都不在回測裡。<br><span class="lr-note12">基準回測 1.0x（目前實盤已升級 1.2x）：以下回測數字都是 1.0x 的歷史模擬，不是 1.2x 的回測結果。</span></p></div><style>.lr-note12{display:inline-block;margin-top:8px;border-radius:8px;background:#2a2a10;color:#ffe08a;padding:3px 8px;font-size:13px}</style>
 <div class="o-kpis" id="lr-bt-kpis"><div class="o-kpi"><small>回測累積（起點 = 100）</small><b class="">10,219</b><span>約 102 倍</span></div><div class="o-kpi"><small>回測年化</small><b class="up">+110%</b><span>複利平均，非每年固定</span></div><div class="o-kpi"><small>回測最大回撤</small><b class="dn">−50.5%</b><span>盤中最深約 −53.0%</span></div><div class="o-kpi"><small>最長一段沒創新高</small><b class="">2.5 年</b><span>約 915 天</span></div></div>
 <style>
 .btx{margin:14px 0}
@@ -366,7 +366,7 @@ var hideStatic=function(){document.querySelectorAll('.btx-static').forEach(funct
 <div class="o-kpis"><div class="o-kpi"><small>回測交易筆數</small><b class="">376</b><span>各幣獨立計算</span></div><div class="o-kpi"><small>回測勝率</small><b class="">31.1%</b><span>輸的次數比贏的多</span></div><div class="o-kpi"><small>平均賺／平均賠</small><b class="">+66% ／ −5.7%</b><span>賺的少數單靠大波段</span></div><div class="o-kpi"><small>最長連續虧損</small><b class="">13 筆</b><span></span></div></div>
 <div class="lr-two"><div class="card tw"><h3>回測：每年報酬</h3><table class="lrt"><thead><tr><th>年</th><th class="num">報酬</th><th class="num">當年最大回撤</th></tr></thead><tbody><tr><td>2020（未滿一年）</td><td class="num up">+62%</td><td class="num dn">−15%</td></tr><tr><td>2021</td><td class="num up">+707%</td><td class="num dn">−50%</td></tr><tr><td>2022</td><td class="num up">+8%</td><td class="num dn">−31%</td></tr><tr><td>2023</td><td class="num up">+119%</td><td class="num dn">−17%</td></tr><tr><td>2024</td><td class="num up">+74%</td><td class="num dn">−29%</td></tr><tr><td>2025</td><td class="num up">+14%</td><td class="num dn">−24%</td></tr><tr><td>2026（未滿一年）</td><td class="num up">+66%</td><td class="num dn">−21%</td></tr></tbody></table></div><div class="card tw"><h3>回測：各幣（各 1/4 資金）</h3><table class="lrt"><thead><tr><th>幣</th><th class="num">該幣累積</th><th class="num">最大回撤</th></tr></thead><tbody><tr><td><b>BTC</b></td><td class="num">44.2 倍</td><td class="num dn">−37%</td></tr><tr><td><b>ETH</b></td><td class="num">19.2 倍</td><td class="num dn">−40%</td></tr><tr><td><b>SOL</b></td><td class="num">117.0 倍</td><td class="num dn">−50%</td></tr><tr><td><b>DOGE</b></td><td class="num">228.5 倍</td><td class="num dn">−63%</td></tr></tbody></table></div></div>
 <p class="note">誠實提醒：回測的大部分成果來自 2021 年的單邊大行情（當年 +707%）；2022 年只有 +8%。沒有大趨勢的年份，這套方法就是在小賠小賺中等下一個大波段。</p>
-<h2>方法（白話版）</h2><div class="card"><ul class="lrl"><li><b>看什麼：</b>順勢跟隨 BTC、ETH、SOL、DOGE 的中長期趨勢，判斷趨勢方向是多還是空。</li><li><b>什麼時候進出場：</b>趨勢轉向才進出場。已經在趨勢中途的幣不追，等下一次轉向。</li><li><b>資金分配：</b>4 個幣各用 1/4 資金分散，彼此獨立。</li><li><b>部位大小：</b>依波動自動調整部位大小來控制風險。</li><li><b>槓桿：</b>1 倍，不加槓桿。空單的最大虧損理論上沒有上限（幣價漲一倍，空單的本金就沒了）。</li><li><b>會輸的時候：</b>沒有趨勢的盤整期會連續小虧，回測最長連虧 13 筆；加密貨幣合約波動大，可能損失全部本金。</li></ul></div>
+<h2>方法（白話版）</h2><div class="card"><ul class="lrl"><li><b>看什麼：</b>順勢跟隨 BTC、ETH、SOL、DOGE 的中長期趨勢，判斷趨勢方向是多還是空。</li><li><b>什麼時候進出場：</b>趨勢轉向才進出場。已經在趨勢中途的幣不追，等下一次轉向。</li><li><b>資金分配：</b>4 個幣各用 1/4 資金分散，彼此獨立。</li><li><b>部位大小：</b>依波動自動調整部位大小來控制風險。</li><li><b>槓桿：</b>目前實盤目標倍數 1.2x（2026-12-19 起由 1.0x 升級）。空單的最大虧損理論上沒有上限（幣價漲一倍，空單的本金就沒了）。</li><li><b>會輸的時候：</b>沒有趨勢的盤整期會連續小虧，回測最長連虧 13 筆；加密貨幣合約波動大，可能損失全部本金。</li></ul></div>
 </main>
 <footer><div class="wrap"><p>數據分析僅供參考，非投資建議，過往績效不代表未來；加密貨幣合約風險高，可能損失全部本金。（18+）</p><p>非投資建議，過往績效不代表未來。上面「實盤」是真實交易，「回測」是歷史模擬，兩者分開看。加密貨幣合約波動大，可能損失全部本金，請只用你承受得起損失的資金。</p></div></footer>
 
